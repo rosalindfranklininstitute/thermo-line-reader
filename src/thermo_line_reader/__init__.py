@@ -34,9 +34,11 @@ def main() -> None:
     partial_args = ProcessArgs.parse_config("thermo_line_reader")
 
     process_args = ProcessArgs.parse_interactive(
-        "thermo_line_reader", args=partial_args.remaining_args, exclude=["config"]
+        "thermo_line_reader",
+        args=partial_args.remaining_args,
+        exclude=["config"],
+        subprocess_isolation=True,
     )
-
     process_args = parse_args(process_args)
     process(process_args, partial_args.config)
 
