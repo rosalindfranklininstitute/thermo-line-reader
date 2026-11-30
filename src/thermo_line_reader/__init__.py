@@ -3,7 +3,6 @@
 # SPDX-License-Identifier: LicenseRef-RFI-Apache-2.0-Commons-clause
 
 import logging
-
 from typing import cast, Any
 
 import numpy as np
@@ -13,6 +12,7 @@ import xarray as xr
 from xartus.lib.multi_linspace import MultiLinspace
 from xartus.lib import unidec, image, utils
 from xartus.api import data_convert
+import argsui
 
 from .data_source import (
     ThermoDataSource,
@@ -30,7 +30,9 @@ logger = logging.getLogger(__name__)
 def main() -> None:
     logger.setLevel(logging.INFO)
     logging.getLogger(data_convert.__name__).setLevel(logging.INFO)
+    logging.getLogger(argsui.__name__).setLevel(logging.DEBUG)
     partial_args = ProcessArgs.parse_config("thermo_line_reader")
+
     process_args = ProcessArgs.parse_interactive(
         "thermo_line_reader", args=partial_args.remaining_args, exclude=["config"]
     )

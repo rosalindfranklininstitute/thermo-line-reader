@@ -43,6 +43,15 @@ def default_options(out_path) -> ProcessArgs:
     return process_args
 
 
+def precheck(out_path):
+    assert not (out_path / "data.nxs").exists()
+    assert not (out_path / "data.imzML").exists()
+    assert not (out_path / "data.ibd").exists()
+    assert not (out_path / "data.total_ion_count.png").exists()
+    assert not (out_path / "data.total_spectrum.txt").exists()
+    assert not (out_path / "data.unidec.hdf5").exists()
+
+
 @pytest.mark.parametrize(
     ("unidec", "imzml", "tic"),
     [
@@ -53,6 +62,8 @@ def default_options(out_path) -> ProcessArgs:
     ],
 )
 def test_boolean_options(tmp_path, unidec, imzml, tic):
+
+    precheck(tmp_path)
 
     logging.getLogger(data_convert.__name__).setLevel(logging.INFO)
 
